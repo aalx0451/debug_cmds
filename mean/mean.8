@@ -1,0 +1,59 @@
+.Dd December 25, 2026
+.Dt MEAN 8
+.Os Darwin
+.Sh NAME
+.Nm mean
+.Nd lower process priority, or suspend or resume a process
+.Sh SYNOPSIS
+.Nm
+.Op Fl r | Fl s | Fl u
+.Ar pid
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility lowers the scheduling priority of the process specified by
+.Ar pid .
+Alternatively, it can restore normal priority, suspend, or resume the process.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl r
+Resume execution of the specified process.
+.It Fl s
+Suspend execution of the specified process.
+.It Fl u
+Return the specified process to normal priority.
+.It Fl v
+Display version information and exit.
+.El
+.Pp
+Only one of
+.Fl r ,
+.Fl s ,
+or
+.Fl u
+may be specified.
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Lower the priority of process 1234:
+.Pp
+.Dl mean 1234
+.Pp
+Return process 1234 to normal priority:
+.Pp
+.Dl mean -u 1234
+.Pp
+Suspend and later resume process 1234:
+.Pp
+.Dl mean -s 1234
+.Dl mean -r 1234
+.Sh SEE ALSO
+.Xr nice 1 ,
+.Xr renice 8
