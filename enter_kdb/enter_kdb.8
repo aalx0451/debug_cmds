@@ -1,0 +1,32 @@
+.Dd December 26, 2026
+.Dt ENTER_KDB 8
+.Os Darwin
+.Sh NAME
+.Nm enter_kdb
+.Nd enter the kernel debugger
+.Sh SYNOPSIS
+.Nm
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility requests that the kernel immediately break into the kernel debugger.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl v
+Display version information and exit.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Break into the kernel debugger:
+.Pp
+.Dl enter_kdb
+.Sh SEE ALSO
+.Xr reboot 8
