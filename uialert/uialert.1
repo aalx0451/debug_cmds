@@ -1,0 +1,61 @@
+.Dd December 25, 2026
+.Dt UIALERT 1
+.Os Darwin
+.Sh NAME
+.Nm uialert
+.Nd display a user notification dialog
+.Sh SYNOPSIS
+.Nm
+.Op Fl block
+.Op Fl -
+.Ar title
+.Op Ar message
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility displays a modal system alert dialog with the specified
+.Ar title
+and optional
+.Ar message .
+Both operands must be valid UTF-8 strings.
+If
+.Ar message
+is omitted or empty, no message body is shown.
+.Pp
+By default,
+.Nm
+posts the alert and exits immediately without waiting for user
+interaction.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl block
+Wait for the user to dismiss the dialog before exiting.
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl v
+Display version information and exit.
+.It Fl -
+End of options.
+All subsequent arguments are treated as positional operands, even if they
+begin with
+.Ql - .
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Display a non-blocking alert with only a title:
+.Pp
+.Dl uialert \(dqBackup Complete\(dq
+.Pp
+Display a dialog with a message and wait until it is dismissed:
+.Pp
+.Dl uialert -block \(dqAction Required\(dq \(dqTap OK to continue.\(dq
+.Pp
+Pass a title that begins with a hyphen:
+.Pp
+.Dl uialert -- -block

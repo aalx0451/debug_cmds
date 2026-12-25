@@ -1,2 +1,2 @@
 PROJECT         = debug_cmds
-PROJECT_VERSION = 2.1
+PROJECT_VERSION = 7.1
