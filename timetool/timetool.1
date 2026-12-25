@@ -1,0 +1,147 @@
+.Dd December 25, 2026
+.Dt TIMETOOL 1
+.Os Darwin
+.Sh NAME
+.Nm timetool
+.Nd inspect and control system time and time zone services
+.Sh SYNOPSIS
+.Nm
+.Ar command
+.Op Ar arg ...
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility queries and manipulates the system time, time sources, and time zone
+state.
+Unless noted otherwise, numeric timestamps are expressed as seconds relative to
+January 1, 2001, 00:00:00 UTC.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl v
+Display version information and exit.
+.El
+.Pp
+The commands are as follows:
+.Bl -tag -width Ds
+.It Cm rtc Op Ar TMMonotonicTime
+Display the current monotonic clock value, or, if
+.Ar TMMonotonicTime
+is specified, its offset in seconds from the current monotonic time.
+.It Cm now Op Ar CFAbsoluteTime
+Display the current time, or format the specified
+.Ar CFAbsoluteTime
+in UTC.
+.It Cm tz
+Display the current system time zone, GMT offset in minutes, and daylight
+saving time status.
+.It Cm ref
+Display the current reference time source.
+.It Cm sys
+Display the current system time source.
+.It Cm setSourceTime Ar source Ar time Ar uncertainty
+Report a
+.Ar time
+and
+.Ar uncertainty
+in seconds for the given time
+.Ar source .
+.It Cm setSourceAvailable Ar source
+Mark
+.Ar source
+as available.
+.It Cm setSourceUnavailable Ar source
+Mark
+.Ar source
+as unavailable.
+.It Cm setSourceTimeZone Ar source Ar timeZone
+Set the time zone identifier for
+.Ar source .
+.It Cm setAutomaticTimeEnabled Ar enabled
+Enable or disable automatic time updates.
+Accepted boolean values are
+.Li 1 , true , yes , t , y
+and
+.Li 0 , false , no , f , n
+(case-insensitive).
+.It Cm isAutomaticTimeEnabled
+Report whether automatic time updates are enabled.
+.It Cm getReferenceTime
+Display the current reference time, uncertainty, and reliability.
+.It Cm setReferenceUnreliable
+Mark the current reference time as unreliable.
+.It Cm isLocationTimeZoneActive
+Report whether location-based time zone updates are active.
+.It Cm provideNetworkTimeZone Ar source Ar time Ar offset Ar dst Ar mcc
+Supply network time zone data for
+.Ar source
+at
+.Ar time ,
+with GMT
+.Ar offset
+in minutes, daylight saving flag
+.Ar dst ,
+and mobile country code
+.Ar mcc .
+.It Cm setupTime
+Request immediate automatic time synchronization.
+.It Cm setupTimeZone
+Request immediate automatic time zone determination.
+.It Cm reset
+Reset the time service state to first-launch defaults.
+.It Cm isDSTForDate Ar tz Op Ar date
+Display the GMT offset and daylight saving time status for time zone
+.Ar tz
+at
+.Ar date ,
+or at the current time if
+.Ar date
+is omitted.
+.It Cm nextDSTAfterDate Ar tz Op Ar date
+Display the GMT offset, daylight saving time status, and next daylight saving
+time transition for time zone
+.Ar tz
+after
+.Ar date ,
+or after the current time if
+.Ar date
+is omitted.
+.It Cm knownTZs
+List all known time zone identifiers.
+.El
+.Sh ENVIRONMENT
+.Bl -tag -width TIMETOOL_QUIET
+.It Ev TIMETOOL_QUIET
+When set to a truthy value
+.Pq Li 1 , true , yes , t , y ,
+suppresses descriptive text for
+.Cm now ,
+.Cm tz ,
+.Cm isDSTForDate ,
+and
+.Cm nextDSTAfterDate
+when querying the current time, printing only the numeric timestamp or time
+zone name.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Display the current time and date:
+.Pp
+.Dl timetool now
+.Pp
+Print only the current numeric timestamp:
+.Pp
+.Dl TIMETOOL_QUIET=1 timetool now
+.Pp
+Check the next daylight saving time transition in New York:
+.Pp
+.Dl timetool nextDSTAfterDate America/New_York
+.Sh SEE ALSO
+.Xr date 1
