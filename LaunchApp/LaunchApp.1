@@ -1,0 +1,127 @@
+.Dd December 25, 2026
+.Dt LAUNCHAPP 1
+.Os Darwin
+.Sh NAME
+.Nm LaunchApp
+.Nd launch, inspect, or hold assertions on applications
+.Sh SYNOPSIS
+.Nm
+.Op Fl waitForDebugger
+.Op Fl unlock
+.Op Fl suspended
+.Op Fl onNextLaunch
+.Op Fl stdout Ar path
+.Op Fl stderr Ar path
+.Op Fl url Ar url
+.Op Fl env Ar var Ns Oo = Ns Ar value Oc
+.Op Fl ann Ar json
+.Op Fl opts Ar json
+.Ar displayId
+.Op Ar arg ...
+.Nm
+.Fl lock Ar displayId
+.Nm
+.Fl url Ar url
+.Nm
+.Fl list
+.Op Fl running
+.Op Fl user
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility launches applications by bundle identifier
+.Ar displayId ,
+opens URLs, lists installed applications, or holds termination assertions.
+When launching an application, the current environment (augmented by any
+.Fl env
+options) and any trailing
+.Ar arg
+operands are passed to the launched process, and its process ID is printed upon
+success.
+.Pp
+The options are as follows:
+.Bl -tag -width "-waitForDebugger"
+.It Fl ann Ar json
+Pass launch annotations specified as a JSON object string.
+.It Fl env Ar var Ns Oo = Ns Ar value Oc
+Set an environment variable for the launched application.
+If
+.Ql = Ns Ar value
+is omitted, the variable is set to an empty string.
+This option may be specified multiple times.
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl list
+List visible installed applications together with their frontmost status,
+executable path, and localized display name.
+.It Fl lock Ar displayId
+Acquire and hold a termination lock assertion on
+.Ar displayId
+until
+.Nm
+is terminated.
+.It Fl onNextLaunch
+Apply the specified launch flags to the application's next launch instead of
+launching it immediately.
+.It Fl opts Ar json
+Pass additional launch options specified as a JSON object string.
+.It Fl running
+With
+.Fl list ,
+restrict the output to currently running applications.
+.It Fl stderr Ar path
+Redirect the launched application's standard error stream to
+.Ar path .
+.It Fl stdout Ar path
+Redirect the launched application's standard output stream to
+.Ar path .
+.It Fl suspended
+Launch the application in a suspended state.
+.It Fl unlock
+Request device unlock when launching the application.
+.It Fl url Ar url
+When used with
+.Ar displayId ,
+pass
+.Ar url
+to the launched application.
+When used without
+.Ar displayId ,
+open
+.Ar url
+with its associated application.
+.It Fl user
+With
+.Fl list ,
+restrict the output to user-installed applications.
+.It Fl v
+Display version information and exit.
+.It Fl waitForDebugger
+Pause the application at startup so a debugger can attach.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+List currently running user applications:
+.Pp
+.Dl LaunchApp -list -running -user
+.Pp
+Launch an application with a custom environment variable and argument:
+.Pp
+.Dl LaunchApp -env DEBUG=1 com.example.app --verbose
+.Pp
+Launch an application waiting for a debugger with stdout redirected:
+.Pp
+.Dl LaunchApp -waitForDebugger -stdout /tmp/app.log com.example.app
+.Pp
+Open a URL with its associated application:
+.Pp
+.Dl LaunchApp -url https://example.com
+.Pp
+Hold a termination lock on an application:
+.Pp
+.Dl LaunchApp -lock com.example.app
