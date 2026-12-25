@@ -1,0 +1,27 @@
+debug = false
+verbose = false
+syntax_check_timeout = 10
+gnu_error_format = true
+wrap_error_messages = false
+
+[formatter]
+space_around_assignment = true
+space_before_colon = false
+space_after_colon = true
+align_variable_assignments = true
+align_across_comments = false
+
+fix_missing_recipe_tabs = true
+tab_width = 4
+indent_nested_conditionals = true
+normalize_line_continuations = true
+max_line_length = 120
+
+remove_trailing_whitespace = true
+ensure_final_newline = true
+normalize_empty_lines = true
+max_consecutive_empty_lines = 1
+
+auto_insert_phony_declarations = false
+group_phony_declarations = true
+phony_at_top = true

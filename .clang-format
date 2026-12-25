@@ -1,0 +1,33 @@
+BasedOnStyle: LLVM
+
+UseTab: Never
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 4
+ColumnLimit: 100
+ObjCBlockIndentWidth: 4
+
+BreakBeforeBraces: Linux
+AlwaysBreakAfterReturnType: None
+
+PointerAlignment: Right
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatements
+
+IndentCaseLabels: false
+
+BinPackArguments: true
+BinPackParameters: true
+
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Inline
+
+SortIncludes: Never
+ReflowComments: false
+
+IndentPPDirectives: BeforeHash
+AlignEscapedNewlines: Left
+AlignTrailingComments: true
+AlignConsecutiveMacros: None
