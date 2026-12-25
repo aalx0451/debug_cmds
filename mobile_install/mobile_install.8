@@ -1,0 +1,86 @@
+.Dd December 25, 2026
+.Dt MOBILE_INSTALL 8
+.Os Darwin
+.Sh NAME
+.Nm mobile_install
+.Nd manage installed applications and application maps
+.Sh SYNOPSIS
+.Nm
+.Cm install Ar package
+.Nm
+.Cm uninstall Ar identifier
+.Nm
+.Cm lookup
+.Nm
+.Cm archive Ar identifier
+.Nm
+.Cm remove_archive Ar identifier
+.Nm
+.Cm rebuild
+.Op Cm system
+.Op Cm user
+.Op Cm internal
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility installs, uninstalls, archives, queries, and rebuilds metadata for
+applications on the device.
+When invoked as
+.Li root ,
+it drops privileges to the
+.Li mobile
+user before performing the requested operation.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl v
+Display version information and exit.
+.El
+.Pp
+The commands are as follows:
+.Bl -tag -width Ds
+.It Cm install Ar package
+Install an application from
+.Ar package .
+Progress status messages are written to standard output, and any errors to
+standard error.
+.It Cm uninstall Ar identifier
+Uninstall the application identified by bundle ID
+.Ar identifier .
+.It Cm lookup
+Display information about installed applications on standard output.
+.It Cm archive Ar identifier
+Create an archive of the application identified by
+.Ar identifier
+without uninstalling it.
+.It Cm remove_archive Ar identifier
+Remove the saved archive for
+.Ar identifier .
+.It Cm rebuild Oo Cm system Oc Oo Cm user Oc Oo Cm internal Oc
+Rebuild the installed application map for the specified scopes
+.Pq Cm system , user , No or Cm internal .
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Install an application package:
+.Pp
+.Dl mobile_install install /tmp/Example.ipa
+.Pp
+List installed applications:
+.Pp
+.Dl mobile_install lookup
+.Pp
+Uninstall an application by bundle identifier:
+.Pp
+.Dl mobile_install uninstall com.example.app
+.Pp
+Rebuild the system and user application maps:
+.Pp
+.Dl mobile_install rebuild system user
