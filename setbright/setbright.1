@@ -1,0 +1,53 @@
+.Dd December 25, 2026
+.Dt SETBRIGHT 1
+.Os Darwin
+.Sh NAME
+.Nm setbright
+.Nd query or set display backlight brightness
+.Sh SYNOPSIS
+.Nm
+.Op Fl mAmps Ar value
+.Op Ar brightness
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility queries or adjusts the display backlight brightness.
+.Pp
+When invoked without arguments,
+.Nm
+displays the current brightness level along with the minimum and maximum
+supported values.
+When
+.Ar brightness
+is specified, it sets the backlight level as a normalized value from 0 to 1;
+values greater than 1 are clamped to 1.
+.Pp
+The options are as follows:
+.Bl -tag -width "-mAmps value"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl mAmps Ar value
+Set the backlight current in milliamps.
+This option may be specified alone or together with
+.Ar brightness .
+.It Fl v
+Display version information and exit.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Display the current brightness level:
+.Pp
+.Dl setbright
+.Pp
+Set the brightness to 50%:
+.Pp
+.Dl setbright 0.5
+.Pp
+Set the backlight current to 12.5 milliamps:
+.Pp
+.Dl setbright -mAmps 12.5
