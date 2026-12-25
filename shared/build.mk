@@ -1,10 +1,12 @@
 include $(dir $(lastword $(MAKEFILE_LIST)))project.mk
 
-OBJS     = $(SRCS:.c=.o)
+OBJS      = $(addsuffix .o,$(basename $(SRCS)))
 OPTFLAGS ?= -O3
 LTOFLAGS ?= -flto=full -fvisibility=hidden
-DEFS     = -DPROJECT='"$(PROJECT)"' -DPROJECT_VERSION='"$(PROJECT_VERSION)"'
+DEFS      = -DPROJECT='"$(PROJECT)"' -DPROJECT_VERSION='"$(PROJECT_VERSION)"'
 CFLAGS   ?= -isysroot $(SDK)/ -target armv7-apple-ios6 -std=gnu23 $(OPTFLAGS) $(LTOFLAGS) $(INCFLAGS)
+ARC      ?= -fobjc-arc
+OBJCFLAGS ?= $(CFLAGS) $(ARC)
 LDFLAGS  ?= $(LIBS)
 LDID     ?= ldid
 
@@ -29,6 +31,10 @@ $(TARGET): $(OBJS)
 %.o: %.c
 	$vprintf '  CC\t%s\n' '$<'
 	$V$(CC) $(CFLAGS) $(DEFS) -c $< -o $@
+
+%.o: %.m
+	$vprintf '  OBJC\t%s\n' '$<'
+	$V$(CC) $(OBJCFLAGS) $(DEFS) -c $< -o $@
 
 clean:
 	$vprintf '  CLEAN\n'
