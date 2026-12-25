@@ -1,0 +1,126 @@
+.Dd December 25, 2026
+.Dt LWVM 8
+.Os Darwin
+.Sh NAME
+.Nm lwvm
+.Nd manage Lightweight Volume Manager volumes and partitions
+.Sh SYNOPSIS
+.Nm
+.Cm help
+.Nm
+.Cm info
+.Op Fl debug
+.Nm
+.Cm check
+.Nm
+.Cm init
+.Nm
+.Cm repair
+.Op Fl force
+.Nm
+.Cm upgrade
+.Nm
+.Cm adjust
+.Op Fl force
+.Ar partition
+.Ar size
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility inspects, initializes, verifies, repairs, upgrades, and resizes
+Lightweight Volume Manager
+.Pq LwVM
+storage volumes and their exported virtual GPT partition layouts.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl v
+Display version information and exit.
+.El
+.Pp
+The commands are as follows:
+.Bl -tag -width Ds
+.It Cm help
+Display usage information and exit.
+.It Cm info Op Fl debug
+Display the LwVM media header, derived geometry, partitions, and chunk map
+summary.
+With
+.Fl debug ,
+all partition slots and the full chunk map are printed, and output continues
+even if the header fails validation.
+.It Cm check
+Verify the integrity of the LwVM header, partition boundaries, chunk map, and
+synchronization between the main and backup header copies.
+.It Cm init
+Initialize the backing device with a new LwVM volume containing a single
+partition spanning the usable space.
+.Sy WARNING :
+this command destroys existing volume metadata and may cause data loss.
+.It Cm repair Op Fl force
+Check and repair LwVM metadata and synchronize out-of-sync header copies.
+Without
+.Fl force ,
+repairs that could cause major data loss (such as deleting or truncating
+partitions or altering chunk geometry) are refused.
+.Sy WARNING :
+this command may cause data loss, even without
+.Fl force .
+.It Cm upgrade
+Upgrade a valid version 1 LwVM volume header to version 2.
+.It Cm adjust Oo Fl force Oc Ar partition Ar size
+Resize 1-based
+.Ar partition
+to
+.Ar size
+blocks (accepted in decimal, octal, or hexadecimal).
+Remaining partitions are repacked contiguously.
+Specifying a
+.Ar size
+of
+.Li 0
+deletes an unmounted partition; specifying
+.Ar partition
+as one greater than the current partition count creates a new partition.
+If
+.Ar partition
+contains a mounted HFS filesystem, the filesystem is resized accordingly.
+With
+.Fl force ,
+relocating other mounted partitions during repacking is permitted.
+.El
+.Sh FILES
+.Bl -tag -width "/dev/rdisk0s1" -compact
+.It Pa /dev/rdisk0
+Raw LwVM backing device.
+.It Pa /dev/rdisk0s1
+Raw virtual GPT device exported by LwVM.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Display the LwVM volume configuration:
+.Pp
+.Dl lwvm info
+.Pp
+Verify volume integrity and perform a safe repair:
+.Pp
+.Dl lwvm check
+.Dl lwvm repair
+.Pp
+Resize partition 2 to 524288 blocks:
+.Pp
+.Dl lwvm adjust 2 524288
+.Pp
+Delete unmounted partition 3:
+.Pp
+.Dl lwvm adjust 3 0
+.Sh SEE ALSO
+.Xr gpt 8 ,
+.Xr newfs_hfs 8
