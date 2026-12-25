@@ -1,0 +1,50 @@
+.Dd December 26, 2026
+.Dt MOBILEACTIVATIONTOOL 8
+.Os Darwin
+.Sh NAME
+.Nm MobileActivationTool
+.Nd activate the device against an activation server
+.Sh SYNOPSIS
+.Nm
+.Op Fl insecure
+.Op Fl url Ar url
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility activates the device by obtaining an activation server URL (unless
+overridden with
+.Fl url ) ,
+sending a device activation request, and applying the server response.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl insecure
+Allow connections to servers whose TLS certificates fail standard trust
+verification.
+.It Fl url Ar url
+Submit the activation request directly to
+.Ar url
+instead of resolving the activation server URL automatically.
+.It Fl v
+Display version information and exit.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Activate the device using the default activation server:
+.Pp
+.Dl MobileActivationTool
+.Pp
+Activate using an explicit activation URL:
+.Pp
+.Dl MobileActivationTool -url https://activation.example.com/deviceActivation
+.Pp
+Activate against a local test server with a self-signed certificate:
+.Pp
+.Dl MobileActivationTool -insecure -url https://localhost:8443/deviceActivation
