@@ -1,0 +1,47 @@
+.Dd December 26, 2026
+.Dt SLEEPSYSTEM 8
+.Os Darwin
+.Sh NAME
+.Nm sleepsystem
+.Nd put the system to sleep
+.Sh SYNOPSIS
+.Nm
+.Op Ar seconds
+.Nm
+.Fl v
+.Nm
+.Fl h | Fl -help
+.Sh DESCRIPTION
+The
+.Nm
+utility immediately puts the system to sleep.
+Superuser privileges are required.
+.Pp
+If
+.Ar seconds
+is specified and non-zero, the system is scheduled to wake after the given
+number of seconds relative to entering sleep (accepted in decimal, octal, or
+hexadecimal).
+Specifying
+.Li 0
+clears any previously configured relative wake timer.
+.Pp
+The options are as follows:
+.Bl -tag -width "-h, --help"
+.It Fl h , Fl -help
+Display usage information and exit.
+.It Fl v
+Display version information and exit.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Put the system to sleep immediately:
+.Pp
+.Dl sleepsystem
+.Pp
+Put the system to sleep and wake after 30 seconds:
+.Pp
+.Dl sleepsystem 30
+.Sh SEE ALSO
+.Xr reboot 8
